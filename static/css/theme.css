@@ -1,0 +1,29 @@
+/* Default (Light Theme) */
+:root {
+  --bg-color: #f4f6f9;
+  --text-color: #111;
+  --card-color: #ffffff;
+  --nav-color: #222;
+  --table-header: #667eea;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #f1f1f1;
+  --card-color: #1e1e1e;
+  --nav-color: #000;
+  --table-header: #333;
+}
+
+/* Apply globally */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.3s;
+}
+
+.card, table {
+  background: var(--card-color);
+  color: var(--text-color);
+}

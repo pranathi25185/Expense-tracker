@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Expense</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<!-- Dark Mode CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+<style>
+body {
+  font-family:'Poppins', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition: 0.3s;
+}
+
+.card {
+  background: var(--card-color);
+  padding:40px;
+  border-radius:15px;
+  width:350px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+input, select {
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+button {
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border-radius:8px;
+  border:none;
+  background:#ff5e62;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Add Transaction</h2>
+  <form method="post">
+    <input type="number" name="amount" placeholder="Amount" required>
+    <input type="text" name="category" placeholder="Category" required>
+    <input type="date" name="date" required>
+    <select name="type">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+    <button type="submit">Save</button>
+  </form>
+</div>
+
+<!-- Dark Mode JS -->
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<!-- Fonts & Chart -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Dark mode CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Navbar */
+.nav {
+  background: var(--nav-color);
+  padding:15px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* Cards */
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  padding:20px;
+}
+
+.card {
+  background: var(--card-color);
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Table */
+table {
+  width:95%;
+  margin:20px;
+  background: var(--card-color);
+  border-radius:10px;
+  border-collapse:collapse;
+}
+
+th,td {
+  padding:12px;
+  text-align:center;
+}
+
+th {
+  background: var(--table-header);
+  color:white;
+}
+
+a {
+  text-decoration:none;
+  color:#ff5252;
+}
+
+/* Chart */
+.chart-box {
+  width:400px;
+  margin:30px auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+  <h3>Expense Tracker</h3>
+  <div>
+    <a href="/add" style="color:white;margin-right:15px;">➕ Add</a>
+
+    <!-- Dark mode toggle -->
+    <button onclick="toggleTheme()"
+      style="background:none;border:none;color:white;font-size:20px;cursor:pointer;margin-right:15px;">
+      🌙
+    </button>
+
+    <a href="/logout" style="color:white;">Logout</a>
+  </div>
+</div>
+
+<!-- SUMMARY CARDS -->
+<div class="cards">
+  <div class="card">
+    <h3>Income</h3>
+    <h2>₹{{ income }}</h2>
+  </div>
+  <div class="card">
+    <h3>Expense</h3>
+    <h2>₹{{ expense }}</h2>
+  </div>
+  <div class="card">
+    <h3>Balance</h3>
+    <h2>₹{{ balance }}</h2>
+  </div>
+</div>
+
+<!-- TRANSACTIONS TABLE -->
+<table>
+<tr>
+  <th>Amount</th>
+  <th>Category</th>
+  <th>Type</th>
+  <th>Date</th>
+  <th>Action</th>
+</tr>
+
+{% for e in expenses %}
+<tr>
+  <td>{{ e.amount }}</td>
+  <td>{{ e.category }}</td>
+  <td>{{ e.type }}</td>
+  <td>{{ e.date }}</td>
+  <td><a href="/delete/{{ e.id }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- CHART -->
+<div class="chart-box">
+  <canvas id="chart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('chart'), {
+  type:'doughnut',
+  data:{
+    labels:['Income','Expense'],
+    datasets:[{
+      data:[{{ income }},{{ expense }}]
+    }]
+  }
+});
+</script>
+
+<!-- Dark mode JS -->
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</body>
+</html>
